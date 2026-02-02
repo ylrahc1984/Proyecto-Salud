@@ -4,24 +4,24 @@ import 'package:flutter/services.dart';
 class FormulaLacteaStepForm extends StatefulWidget {
   final TextEditingController pesoController;
   final void Function(
-    bool completo, 
-    double totalCcConvertido, 
+    bool completo,
+    double totalCcConvertido,
     double caloriasFormula,
-    double volumen
-    )? onComplete;
+    double volumen,
+  )?
+  onComplete;
 
   const FormulaLacteaStepForm({
     super.key,
     required this.pesoController,
     this.onComplete,
-  });   
+  });
 
   @override
   State<FormulaLacteaStepForm> createState() => _FormulaLacteaStepFormState();
 }
 
 class _FormulaLacteaStepFormState extends State<FormulaLacteaStepForm> {
-
   final volumenController = TextEditingController();
   String? tipoLeche;
   String resultado = '';
@@ -50,15 +50,20 @@ class _FormulaLacteaStepFormState extends State<FormulaLacteaStepForm> {
     final peso = double.tryParse(widget.pesoController.text);
     final volumen = double.tryParse(volumenController.text);
 
-
-    if (tipoLeche == null || peso == null || peso <= 0 || volumen == null || volumen <= 0) {
+    if (tipoLeche == null ||
+        peso == null ||
+        peso <= 0 ||
+        volumen == null ||
+        volumen <= 0) {
       _notificarIncompleto();
       return;
     }
 
     final ccPorToma = (volumen * peso) / 8; // cc por toma (8 tomas al día)
-    final calPorKgDia = volumen * (caloriasPorCc[tipoLeche] ?? 0); // Calorías por kg/día
-    final voConvertidoIV = volumen * (conversionVoIv[tipoLeche] ?? 0); // Conversión de VO a IV
+    final calPorKgDia =
+        volumen * (caloriasPorCc[tipoLeche] ?? 0); // Calorías por kg/día
+    final voConvertidoIV =
+        volumen * (conversionVoIv[tipoLeche] ?? 0); // Conversión de VO a IV
 
     final resultadoTexto = '''
     🍼 Tipo de Leche: $tipoLeche
@@ -73,7 +78,7 @@ class _FormulaLacteaStepFormState extends State<FormulaLacteaStepForm> {
       resultadoCcConvertido = voConvertidoIV;
     });
 
-    widget.onComplete?.call(true,  voConvertidoIV, calPorKgDia, volumen);
+    widget.onComplete?.call(true, voConvertidoIV, calPorKgDia, volumen);
   }
 
   void _notificarIncompleto() {
@@ -95,11 +100,8 @@ class _FormulaLacteaStepFormState extends State<FormulaLacteaStepForm> {
     return Column(
       children: [
         DropdownButtonFormField<String>(
-          value: tipoLeche,
-          style: const TextStyle(
-            fontSize: 16,
-            color: Colors.black87,
-          ),
+          initialValue: tipoLeche,
+          style: const TextStyle(fontSize: 16, color: Colors.black87),
           dropdownColor: Colors.white,
           icon: const Icon(Icons.arrow_drop_down, color: Colors.indigo),
           decoration: InputDecoration(
@@ -112,7 +114,10 @@ class _FormulaLacteaStepFormState extends State<FormulaLacteaStepForm> {
             isDense: true,
             filled: true,
             fillColor: Colors.white,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 10,
+            ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: BorderSide(color: Colors.indigo.shade100),
@@ -126,15 +131,16 @@ class _FormulaLacteaStepFormState extends State<FormulaLacteaStepForm> {
               borderSide: BorderSide(color: Colors.indigo.shade400, width: 1.5),
             ),
           ),
-          items: caloriasPorCc.keys.map((tipo) {
-            return DropdownMenuItem(
-              value: tipo,
-              child: Text(
-                tipo,
-                style: const TextStyle(fontSize: 15, color: Colors.black87),
-              ),
-            );
-          }).toList(),
+          items:
+              caloriasPorCc.keys.map((tipo) {
+                return DropdownMenuItem(
+                  value: tipo,
+                  child: Text(
+                    tipo,
+                    style: const TextStyle(fontSize: 15, color: Colors.black87),
+                  ),
+                );
+              }).toList(),
           onChanged: (value) {
             setState(() {
               tipoLeche = value;
@@ -142,7 +148,6 @@ class _FormulaLacteaStepFormState extends State<FormulaLacteaStepForm> {
             });
           },
         ),
-
 
         const SizedBox(height: 12),
         _buildNumberField(volumenController, 'Cantidad de leche (cc/kg/día)'),
@@ -158,10 +163,7 @@ class _FormulaLacteaStepFormState extends State<FormulaLacteaStepForm> {
       child: TextFormField(
         controller: controller,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        style: const TextStyle(
-          fontSize: 15,
-          color: Colors.black87,
-        ),
+        style: const TextStyle(fontSize: 15, color: Colors.black87),
         decoration: InputDecoration(
           labelText: label,
           labelStyle: const TextStyle(
@@ -172,7 +174,10 @@ class _FormulaLacteaStepFormState extends State<FormulaLacteaStepForm> {
           isDense: true, // reduce altura vertical
           filled: true,
           fillColor: Colors.white,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 10,
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: Colors.indigo.shade100),
@@ -192,7 +197,6 @@ class _FormulaLacteaStepFormState extends State<FormulaLacteaStepForm> {
       ),
     );
   }
-
 
   Widget _buildResultadoBox(String texto) {
     return Container(

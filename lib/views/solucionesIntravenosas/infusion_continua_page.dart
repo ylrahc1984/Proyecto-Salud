@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
 class InfusionContinuaPage extends StatefulWidget {
-
   final Function(double) onTotalChanged;
-  
+
   const InfusionContinuaPage({super.key, required this.onTotalChanged});
 
   @override
@@ -69,59 +68,60 @@ class _InfusionContinuaPageState extends State<InfusionContinuaPage> {
 
       🔹 Total: ${totalCcKgDia.toStringAsFixed(2)} cc/kg/día
       ''';
- 
-      // ✅ Llamar al callback para comunicar el total 
+
+      // ✅ Llamar al callback para comunicar el total
       widget.onTotalChanged(totalCcKgDia);
 
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text(
-          'Resultado de la infusión continua',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _seccionTitulo('📋 Detalle por Solución'),
-              ...soluciones.entries.map((entry) {
-                final cc24h = entry.value * 24;
-                final ccKgDia = cc24h / peso;
-                return _itemResultado(
-                  entry.key,
-                  '${entry.value.toStringAsFixed(2)} cc/h → ${ccKgDia.toStringAsFixed(2)} cc/kg/día',
-                );
-              }).toList(),
-              const Divider(height: 24),
-              _seccionTitulo('🔹 Total'),
-              _itemResultado(
-                'Líquidos totales',
-                '${totalCcKgDia.toStringAsFixed(2)} cc/kg/día',
+      showDialog(
+        context: context,
+        builder:
+            (_) => AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
               ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cerrar'),
-          ),
-        ],
-      ),
-    );
-
-
+              title: const Text(
+                'Resultado de la infusión continua',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              content: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _seccionTitulo('📋 Detalle por Solución'),
+                    ...soluciones.entries.map((entry) {
+                      final cc24h = entry.value * 24;
+                      final ccKgDia = cc24h / peso;
+                      return _itemResultado(
+                        entry.key,
+                        '${entry.value.toStringAsFixed(2)} cc/h → ${ccKgDia.toStringAsFixed(2)} cc/kg/día',
+                      );
+                    }),
+                    const Divider(height: 24),
+                    _seccionTitulo('🔹 Total'),
+                    _itemResultado(
+                      'Líquidos totales',
+                      '${totalCcKgDia.toStringAsFixed(2)} cc/kg/día',
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Cerrar'),
+                ),
+              ],
+            ),
+      );
     }
   }
 
   Widget _seccionTitulo(String titulo) {
-  return Padding(
-    padding: const EdgeInsets.only(top: 12, bottom: 6),
-    child: Text(
-      titulo,
-      style: const TextStyle(
+    return Padding(
+      padding: const EdgeInsets.only(top: 12, bottom: 6),
+      child: Text(
+        titulo,
+        style: const TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
           color: Colors.white,
@@ -140,17 +140,12 @@ class _InfusionContinuaPageState extends State<InfusionContinuaPage> {
           const SizedBox(width: 8),
           Text(
             valor,
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-            ),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
           ),
         ],
       ),
     );
   }
-
-
 
   Widget _buildNumberField(TextEditingController controller, String label) {
     return Padding(
@@ -158,10 +153,7 @@ class _InfusionContinuaPageState extends State<InfusionContinuaPage> {
       child: TextFormField(
         controller: controller,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        style: const TextStyle(
-          color: Colors.black87,
-          fontSize: 16,
-        ),
+        style: const TextStyle(color: Colors.black87, fontSize: 16),
         decoration: InputDecoration(
           labelText: label,
           labelStyle: const TextStyle(
@@ -170,7 +162,10 @@ class _InfusionContinuaPageState extends State<InfusionContinuaPage> {
           ),
           filled: true,
           fillColor: Colors.white,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 16,
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: Colors.indigo.shade100),
@@ -217,7 +212,11 @@ class _InfusionContinuaPageState extends State<InfusionContinuaPage> {
           children: [
             const Text(
               'Infusión Continua - Registro de Líquidos',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.indigo),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.indigo,
+              ),
             ),
             const SizedBox(height: 16),
             _buildNumberField(pesoController, 'Peso del paciente (kg)'),
@@ -231,7 +230,7 @@ class _InfusionContinuaPageState extends State<InfusionContinuaPage> {
             const SizedBox(height: 24),
             Center(
               child: Container(
-               // width: double.infinity,
+                // width: double.infinity,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Color(0xFF26C6DA), Color(0xFF00ACC1)],
@@ -258,14 +257,16 @@ class _InfusionContinuaPageState extends State<InfusionContinuaPage> {
                     backgroundColor: Colors.transparent,
                     foregroundColor: Colors.white,
                     shadowColor: Colors.transparent,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 14,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
                     ),
                   ),
                 ),
-              )
-
+              ),
             ),
             const SizedBox(height: 24),
             if (resultado.isNotEmpty)

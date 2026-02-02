@@ -47,7 +47,7 @@ class _MedicamentosFormState extends State<MedicamentosForm> {
         final frecuencia = double.tryParse(med.frecuenciaController.text) ?? 0;
         final concentracion = concentraciones[nombre] ?? 1;
 
-        final cc = (mg / concentracion) * (24/frecuencia);
+        final cc = (mg / concentracion) * (24 / frecuencia);
         totalCc += cc;
 
         detalle +=
@@ -63,21 +63,22 @@ class _MedicamentosFormState extends State<MedicamentosForm> {
 
       showDialog(
         context: context,
-        builder: (_) => AlertDialog(
-          title: const Text('Resultado del cálculo de medicamentos'),
-          content: SingleChildScrollView(
-            child: SelectableText(
-              resultadoTexto,
-              style: const TextStyle(fontSize: 14),
+        builder:
+            (_) => AlertDialog(
+              title: const Text('Resultado del cálculo de medicamentos'),
+              content: SingleChildScrollView(
+                child: SelectableText(
+                  resultadoTexto,
+                  style: const TextStyle(fontSize: 14),
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Cerrar'),
+                ),
+              ],
             ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cerrar'),
-            ),
-          ],
-        ),
       );
     }
   }
@@ -102,10 +103,10 @@ class _MedicamentosFormState extends State<MedicamentosForm> {
             const Text(
               'Registro de Medicamentos IV',
               style: TextStyle(
-                fontSize: 18, 
-                fontWeight: FontWeight.bold, 
-                color: Colors.black87
-                ),
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
             ),
             const SizedBox(height: 16),
 
@@ -152,16 +153,14 @@ class _MedicamentosFormState extends State<MedicamentosForm> {
       child: TextFormField(
         controller: controller,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        style: const TextStyle(
-          fontSize: 16,
-          color: Colors.black87,
-        ),
+        style: const TextStyle(fontSize: 16, color: Colors.black87),
         decoration: InputDecoration(
           labelText: label,
           border: const OutlineInputBorder(),
         ),
         validator: (value) {
-          if (value == null || value.isEmpty) return 'Este campo es obligatorio';
+          if (value == null || value.isEmpty)
+            return 'Este campo es obligatorio';
           final number = double.tryParse(value);
           if (number == null || number < 0) return 'Ingrese un número válido';
           return null;
@@ -179,7 +178,7 @@ class _MedicamentosFormState extends State<MedicamentosForm> {
           children: [
             Expanded(
               child: DropdownButtonFormField<String>(
-                value: med.nombre,
+                initialValue: med.nombre,
                 style: const TextStyle(fontSize: 16, color: Colors.black87),
                 decoration: const InputDecoration(
                   labelText: 'Medicamento',
@@ -187,14 +186,19 @@ class _MedicamentosFormState extends State<MedicamentosForm> {
                   border: OutlineInputBorder(),
                 ),
                 dropdownColor: Colors.white,
-                items: concentraciones.keys.map((nombre) {
-                  return DropdownMenuItem(
-                    value: nombre,
-                    child: Text(nombre),
-                  );
-                }).toList(),
+                items:
+                    concentraciones.keys.map((nombre) {
+                      return DropdownMenuItem(
+                        value: nombre,
+                        child: Text(nombre),
+                      );
+                    }).toList(),
                 onChanged: (value) => setState(() => med.nombre = value ?? ''),
-                validator: (value) => value == null || value.isEmpty ? 'Seleccione un medicamento' : null,
+                validator:
+                    (value) =>
+                        value == null || value.isEmpty
+                            ? 'Seleccione un medicamento'
+                            : null,
               ),
             ),
             IconButton(
@@ -212,7 +216,10 @@ class _MedicamentosFormState extends State<MedicamentosForm> {
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: _buildNumberField(med.frecuenciaController, 'Frecuencia diaria'),
+              child: _buildNumberField(
+                med.frecuenciaController,
+                'Frecuencia diaria',
+              ),
             ),
           ],
         ),

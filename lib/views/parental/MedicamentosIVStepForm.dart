@@ -11,7 +11,6 @@ class MedicamentosIVStepForm extends StatefulWidget {
 }
 
 class _MedicamentosIVStepFormState extends State<MedicamentosIVStepForm> {
-
   final Map<String, double> concentraciones = {
     'Amikacina': 2,
     'Aminofilina': 1,
@@ -61,7 +60,6 @@ class _MedicamentosIVStepFormState extends State<MedicamentosIVStepForm> {
   }
 
   void _recalcular() {
-    
     bool formularioValido = true;
     double total = 0;
     String detalle = '';
@@ -71,7 +69,11 @@ class _MedicamentosIVStepFormState extends State<MedicamentosIVStepForm> {
       final mg = double.tryParse(med.mgController.text);
       final frecuencia = double.tryParse(med.frecuenciaController.text);
 
-      if (nombre == null || nombre.isEmpty || mg == null || frecuencia == null || frecuencia <= 0) {
+      if (nombre == null ||
+          nombre.isEmpty ||
+          mg == null ||
+          frecuencia == null ||
+          frecuencia <= 0) {
         formularioValido = false;
         continue;
       }
@@ -104,7 +106,6 @@ class _MedicamentosIVStepFormState extends State<MedicamentosIVStepForm> {
     });
 
     widget.onComplete?.call(true, total);
- 
   }
 
   @override
@@ -149,10 +150,7 @@ class _MedicamentosIVStepFormState extends State<MedicamentosIVStepForm> {
       child: TextFormField(
         controller: controller,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        style: const TextStyle(
-          fontSize: 15,
-          color: Colors.black87,
-        ),
+        style: const TextStyle(fontSize: 15, color: Colors.black87),
         decoration: InputDecoration(
           labelText: label,
           labelStyle: const TextStyle(
@@ -163,7 +161,10 @@ class _MedicamentosIVStepFormState extends State<MedicamentosIVStepForm> {
           isDense: true, // reduce altura vertical
           filled: true,
           fillColor: Colors.white,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 10,
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: Colors.indigo.shade100),
@@ -185,7 +186,6 @@ class _MedicamentosIVStepFormState extends State<MedicamentosIVStepForm> {
     );
   }
 
-
   Widget _buildMedicamentoRow(MedicamentoEntry med) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -196,7 +196,7 @@ class _MedicamentosIVStepFormState extends State<MedicamentosIVStepForm> {
             children: [
               Expanded(
                 child: DropdownButtonFormField<String>(
-                  value: med.nombre,
+                  initialValue: med.nombre,
                   style: const TextStyle(fontSize: 16, color: Colors.black87),
                   dropdownColor: Colors.white,
                   icon: const Icon(Icons.arrow_drop_down, color: Colors.indigo),
@@ -210,7 +210,10 @@ class _MedicamentosIVStepFormState extends State<MedicamentosIVStepForm> {
                     isDense: true, // para mantenerlo compacto
                     filled: true,
                     fillColor: Colors.white,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
                       borderSide: BorderSide(color: Colors.indigo.shade100),
@@ -221,30 +224,41 @@ class _MedicamentosIVStepFormState extends State<MedicamentosIVStepForm> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide(color: Colors.indigo.shade400, width: 1.5),
+                      borderSide: BorderSide(
+                        color: Colors.indigo.shade400,
+                        width: 1.5,
+                      ),
                     ),
                   ),
-                  items: concentraciones.keys
-                      .where((nombre) =>
-                          med.nombre == nombre || // permitir el actual
-                          !medicamentos.any((m) => m.nombre == nombre && m != med)) // excluir si ya está usado
-                      .map((nombre) {
-                        return DropdownMenuItem(
-                          value: nombre,
-                          child: Text(
-                            nombre,
-                            style: const TextStyle(fontSize: 15, color: Colors.black87),
-                          ),
-                        );
-                      }).toList(),
+                  items:
+                      concentraciones.keys
+                          .where(
+                            (nombre) =>
+                                med.nombre == nombre || // permitir el actual
+                                !medicamentos.any(
+                                  (m) => m.nombre == nombre && m != med,
+                                ),
+                          ) // excluir si ya está usado
+                          .map((nombre) {
+                            return DropdownMenuItem(
+                              value: nombre,
+                              child: Text(
+                                nombre,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                            );
+                          })
+                          .toList(),
 
-                  onChanged: (value) => setState(() {
-                    med.nombre = value ?? '';
-                    _recalcular();
-                  }),
+                  onChanged:
+                      (value) => setState(() {
+                        med.nombre = value ?? '';
+                        _recalcular();
+                      }),
                 ),
-
-
               ),
               IconButton(
                 onPressed: () => eliminarMedicamento(med),
@@ -255,9 +269,16 @@ class _MedicamentosIVStepFormState extends State<MedicamentosIVStepForm> {
           const SizedBox(height: 8),
           Row(
             children: [
-              Expanded(child: _buildNumberField(med.mgController, 'MG administrados')),
+              Expanded(
+                child: _buildNumberField(med.mgController, 'MG administrados'),
+              ),
               const SizedBox(width: 12),
-              Expanded(child: _buildNumberField(med.frecuenciaController, 'Frecuencia diaria')),
+              Expanded(
+                child: _buildNumberField(
+                  med.frecuenciaController,
+                  'Frecuencia diaria',
+                ),
+              ),
             ],
           ),
         ],

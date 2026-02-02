@@ -9,7 +9,7 @@ class SuplementoParenteral {
   // --- Parámetro adicional necesario para los cálculos ---
   double pesoPaciente;
   // <-- Nuevo campo
-  String? tipoSolucionMadre; 
+  String? tipoSolucionMadre;
 
   SuplementoParenteral({
     this.solucion = 0,
@@ -22,13 +22,18 @@ class SuplementoParenteral {
     this.tipoSolucionMadre,
   });
 
+  //------------------------------------------------------------------
   // --- Cálculos individuales ---
+  //------------------------------------------------------------------
   double get liquidoSolucion => solucion * pesoPaciente;
   double get liquidoSG50 => sg50;
   double get liquidoProteina => proteinaExtra * 10;
   double get liquidoNaCl => nacl4M;
   double get liquidoKCl => kcl2M;
   double get liquidoIL => (intralipid * pesoPaciente) / 0.2;
+  //------------------------------------------------------------------
+  // FIN => Cálculos individuales ---
+  //------------------------------------------------------------------
 
   // --- Totales y porcentajes ---
   double get volumenTotal =>
@@ -75,7 +80,6 @@ class SuplementoParenteral {
     final map = toMap();
     return map.entries.map((e) => '${e.key}: ${e.value}').join('\n');
   }
-
 }
 
  

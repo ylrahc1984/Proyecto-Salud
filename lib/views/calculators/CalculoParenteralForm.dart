@@ -12,12 +12,12 @@ class _CalculoParenteralFormState extends State<CalculoParenteralForm> {
   String? solucionSeleccionada;
 
   final Map<String, Map<String, double>> soluciones = {
-    'P5':  {'CHO': 5, 'PROT': 1, 'Na': 2, 'K': 2},
+    'P5': {'CHO': 5, 'PROT': 1, 'Na': 2, 'K': 2},
     'P10': {'CHO': 10, 'PROT': 2, 'Na': 4, 'K': 4},
     'P15': {'CHO': 15, 'PROT': 3, 'Na': 6, 'K': 6},
-    'A':   {'CHO': 12, 'PROT': 2.5, 'Na': 3, 'K': 4},
-    'B':   {'CHO': 8, 'PROT': 1.5, 'Na': 2, 'K': 3},
-    'C':   {'CHO': 6, 'PROT': 1, 'Na': 1.5, 'K': 2},
+    'A': {'CHO': 12, 'PROT': 2.5, 'Na': 3, 'K': 4},
+    'B': {'CHO': 8, 'PROT': 1.5, 'Na': 2, 'K': 3},
+    'C': {'CHO': 6, 'PROT': 1, 'Na': 1.5, 'K': 2},
     '911': {'CHO': 20, 'PROT': 4, 'Na': 8, 'K': 8},
   };
 
@@ -29,7 +29,8 @@ class _CalculoParenteralFormState extends State<CalculoParenteralForm> {
 
   @override
   Widget build(BuildContext context) {
-    final seleccion = solucionSeleccionada != null ? soluciones[solucionSeleccionada!] : null;
+    final seleccion =
+        solucionSeleccionada != null ? soluciones[solucionSeleccionada!] : null;
 
     return SingleChildScrollView(
       child: Column(
@@ -55,21 +56,16 @@ class _CalculoParenteralFormState extends State<CalculoParenteralForm> {
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<String>(
-            value: solucionSeleccionada,
-            style: const TextStyle(
-              fontSize: 16, 
-              color: Colors.black
-            ),
+            initialValue: solucionSeleccionada,
+            style: const TextStyle(fontSize: 16, color: Colors.black),
             decoration: const InputDecoration(
               labelText: 'Tipo de solución madre',
               border: OutlineInputBorder(),
             ),
-            items: soluciones.keys.map((tipo) {
-              return DropdownMenuItem(
-                value: tipo,
-                child: Text(tipo),
-              );
-            }).toList(),
+            items:
+                soluciones.keys.map((tipo) {
+                  return DropdownMenuItem(value: tipo, child: Text(tipo));
+                }).toList(),
             onChanged: (value) => setState(() => solucionSeleccionada = value),
           ),
           const SizedBox(height: 24),
@@ -77,7 +73,9 @@ class _CalculoParenteralFormState extends State<CalculoParenteralForm> {
           if (seleccion != null)
             Card(
               margin: const EdgeInsets.only(bottom: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(

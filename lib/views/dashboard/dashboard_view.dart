@@ -26,10 +26,7 @@ class DashboardView extends StatelessWidget {
           ],
         ),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.info_outline),
-            onPressed: () {},
-          ),
+          IconButton(icon: const Icon(Icons.info_outline), onPressed: () {}),
           const Padding(
             padding: EdgeInsets.only(right: 12.0),
             child: CircleAvatar(
@@ -69,13 +66,12 @@ class DashboardView extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         backgroundColor: const Color(0xFF00B4D8),
         onPressed: () => Navigator.pushNamed(context, '/configuracion'),
-        child: const Icon(Icons.settings, color: Colors.white),
         tooltip: 'Configuración',
+        child: const Icon(Icons.settings, color: Colors.white),
       ),
     );
   }
 }
-
 
 class DashboardCard extends StatelessWidget {
   final IconData icon;
@@ -110,12 +106,12 @@ class DashboardCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-          title == 'Cálculo'
-            ? Hero(
-                tag: 'hero-calculo',
-                child: Icon(icon, size: 48, color: Color(0xFF00B4D8)),
-              )
-            : Icon(icon, size: 48, color: Color(0xFF00B4D8)),
+            title == 'Cálculo'
+                ? Hero(
+                  tag: 'hero-calculo',
+                  child: Icon(icon, size: 48, color: Color(0xFF00B4D8)),
+                )
+                : Icon(icon, size: 48, color: Color(0xFF00B4D8)),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -132,10 +128,7 @@ class DashboardCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     subtitle,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: Colors.black54,
-                    ),
+                    style: const TextStyle(fontSize: 14, color: Colors.black54),
                   ),
                 ],
               ),

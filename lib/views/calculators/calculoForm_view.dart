@@ -11,7 +11,12 @@ class CalculoFormView extends StatelessWidget {
         children: [
           // Encabezado visual
           Container(
-            padding: const EdgeInsets.only(top: 48, left: 16, right: 16, bottom: 24),
+            padding: const EdgeInsets.only(
+              top: 48,
+              left: 16,
+              right: 16,
+              bottom: 24,
+            ),
             width: double.infinity,
             color: Color(0xFF00B4D8), // azul bebé
             child: Column(
@@ -26,7 +31,11 @@ class CalculoFormView extends StatelessWidget {
                 SizedBox(height: 16),
                 Text(
                   'Tipos de Cálculo',
-                  style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 SizedBox(height: 8),
                 Text(
@@ -36,7 +45,7 @@ class CalculoFormView extends StatelessWidget {
               ],
             ),
           ),
-  
+
           // Contenedor blanco redondeado con botones de cálculo
           Expanded(
             child: Container(
@@ -49,41 +58,52 @@ class CalculoFormView extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const SizedBox(height: 24), // Espacio entre el encabezado y el Grid
+                  const SizedBox(
+                    height: 24,
+                  ), // Espacio entre el encabezado y el Grid
                   // Grid con opciones
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.all(16.0), // Espacio alrededor del Grid
+                      padding: const EdgeInsets.all(
+                        16.0,
+                      ), // Espacio alrededor del Grid
                       child: GridView.count(
                         crossAxisCount: 2, // Dos columnas
                         crossAxisSpacing: 16, // Espacio entre columnas
                         mainAxisSpacing: 16, // Espacio entre filas
-                        childAspectRatio: 0.82, // Relación de aspecto para que los botones sean más altos
-                        padding: const EdgeInsets.all(16), // Espacio alrededor del Grid
+                        childAspectRatio:
+                            0.82, // Relación de aspecto para que los botones sean más altos
+                        padding: const EdgeInsets.all(
+                          16,
+                        ), // Espacio alrededor del Grid
                         children: const [
                           CalculoOptionItem(
                             icon: Icons.calculate,
                             label: 'Solución y Electrolitos',
                             routeName: '/calculo/solucion',
-                            description: 'Calcula el volumen total de líquidos y la cantidad de electrolitos que debe recibir un paciente pediátrico en las primeras 24 horas.',
+                            description:
+                                'Calcula el volumen total de líquidos y la cantidad de electrolitos que debe recibir un paciente pediátrico.',
                           ),
                           CalculoOptionItem(
                             icon: Icons.fact_check,
                             label: 'Verificación Solución',
                             routeName: '/calculo/verificacion',
-                            description: 'Permite verificar si una solución intravenosa ya preparada aporta adecuadamente glucosa, sodio, potasio y calcio según el peso del paciente.',
+                            description:
+                                'Permite verificar si una solución intravenosa ya preparada aporta adecuadamente glucosa, sodio, potasio y calcio según el peso del paciente.',
                           ),
                           CalculoOptionItem(
                             icon: Icons.local_drink,
                             label: 'Fórmula Láctea para neonatos',
                             routeName: '/calculo/formula',
-                            description: 'Estima la cantidad diaria de leche que debe recibir un neonato según su peso y tipo de fórmula, calculando también el aporte calórico.',
+                            description:
+                                'Estima la cantidad diaria de leche que debe recibir un neonato según su peso y tipo de fórmula, calculando también el aporte calórico.',
                           ),
                           CalculoOptionItem(
                             icon: Icons.biotech,
                             label: 'Calculo Parenteral',
                             routeName: '/calculo/verificacion-previa',
-                            description: 'Permite calcular el aporte total de nutrientes por vía parenteral (macronutrientes y electrolitos) en pacientes pediátricos hospitalizados.',
+                            description:
+                                'Permite calcular el aporte total de nutrientes por vía parenteral (macronutrientes y electrolitos) en pacientes pediátricos hospitalizados.',
                           ),
                         ],
                       ),
@@ -113,7 +133,6 @@ class CalculoFormView extends StatelessWidget {
   }
 }
 
-
 class CalculoOptionItem extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -130,7 +149,6 @@ class CalculoOptionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -139,7 +157,8 @@ class CalculoOptionItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           child: Container(
             constraints: const BoxConstraints(
-              minHeight: 160, // Altura mínima para que los botones sean más altos
+              minHeight:
+                  160, // Altura mínima para que los botones sean más altos
             ),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
@@ -191,19 +210,26 @@ class CalculoOptionItem extends StatelessWidget {
             onTap: () {
               showDialog(
                 context: context,
-                builder: (_) => AlertDialog(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  title: Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                  content: Text(description),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('Cerrar'),
+                builder:
+                    (_) => AlertDialog(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      title: Text(
+                        label,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      content: Text(description),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text('Cerrar'),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
               );
             },
             child: Container(
@@ -219,7 +245,11 @@ class CalculoOptionItem extends StatelessWidget {
                   ),
                 ],
               ),
-              child: const Icon(Icons.info_outline, size: 18, color: Colors.teal),
+              child: const Icon(
+                Icons.info_outline,
+                size: 18,
+                color: Colors.teal,
+              ),
             ),
           ),
         ),

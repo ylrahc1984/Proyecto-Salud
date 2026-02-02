@@ -5,7 +5,8 @@ class VerificacionSolucionForm extends StatefulWidget {
   const VerificacionSolucionForm({super.key});
 
   @override
-  State<VerificacionSolucionForm> createState() => _VerificacionSolucionFormState();
+  State<VerificacionSolucionForm> createState() =>
+      _VerificacionSolucionFormState();
 }
 
 class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
@@ -45,12 +46,14 @@ class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
 
       final aporteGlucosa = (volumenBase * factor) + (sg50 * 0.5);
       final glucosaMgKgMin = (aporteGlucosa * 1000) / (peso * 1440);
-      final liquidosCcKg = (volumenBase + sg50 + nacl + kcl ) / peso;
-      final concentracion = (((volumenBase * factor) + (sg50 * 0.5)) * 100) / (volumenBase + sg50);
+      final liquidosCcKg = (volumenBase + sg50 + nacl + kcl) / peso;
+      final concentracion =
+          (((volumenBase * factor) + (sg50 * 0.5)) * 100) /
+          (volumenBase + sg50);
       final sodioMmolKg = (nacl * 4) / peso;
       final potasioMmolKg = (kcl * 2) / peso;
       final calcioMgKg = (gluconato * 100) / peso;
-      
+
       final gramosGlucosaKg = aporteGlucosa / peso;
 
       final receta = '''
@@ -72,48 +75,78 @@ class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
 
       showDialog(
         context: context,
-        builder: (_) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: const Text(
-            '🧾 Resultado de la receta',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white54),
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _seccionTitulo('📋 Verificación de Solución',),
-                _itemResultado('Peso', '${peso.toStringAsFixed(2)} kg'),
-                _itemResultado('Tipo de Glucosada', 'SG $_tipoGlucosa'),
-                _itemResultado('Volumen base', '${volumenBase.toStringAsFixed(1)} cc'),
-                _itemResultado('SG 50%', '${sg50.toStringAsFixed(1)} cc'),
+        builder:
+            (_) => AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              title: const Text(
+                '🧾 Resultado de la receta',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                  color: Colors.white54,
+                ),
+              ),
+              content: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _seccionTitulo('📋 Verificación de Solución'),
+                    _itemResultado('Peso', '${peso.toStringAsFixed(2)} kg'),
+                    _itemResultado('Tipo de Glucosada', 'SG $_tipoGlucosa'),
+                    _itemResultado(
+                      'Volumen base',
+                      '${volumenBase.toStringAsFixed(1)} cc',
+                    ),
+                    _itemResultado('SG 50%', '${sg50.toStringAsFixed(1)} cc'),
 
-                const Divider(height: 24),
+                    const Divider(height: 24),
 
-                _seccionTitulo('🧪 Resultados por kg'),
-                _itemResultado('Glucosa', '${glucosaMgKgMin.toStringAsFixed(2)} mg/kg/min'),
-                _itemResultado('Líquidos', '${liquidosCcKg.toStringAsFixed(2)} cc/kg'),
-                _itemResultado('Concentración', '${concentracion.toStringAsFixed(2)} %'),
-                _itemResultado('Na⁺', '${sodioMmolKg.toStringAsFixed(2)} mEq/kg'),
-                _itemResultado('K⁺', '${potasioMmolKg.toStringAsFixed(2)} mEq/kg'),
-                _itemResultado('Ca⁺⁺', '${calcioMgKg.toStringAsFixed(2)} mg/kg'),
-                _itemResultado('Gramos glucosa/kg', '${gramosGlucosaKg.toStringAsFixed(2)}'),
+                    _seccionTitulo('🧪 Resultados por kg'),
+                    _itemResultado(
+                      'Glucosa',
+                      '${glucosaMgKgMin.toStringAsFixed(2)} mg/kg/min',
+                    ),
+                    _itemResultado(
+                      'Líquidos',
+                      '${liquidosCcKg.toStringAsFixed(2)} cc/kg',
+                    ),
+                    _itemResultado(
+                      'Concentración',
+                      '${concentracion.toStringAsFixed(2)} %',
+                    ),
+                    _itemResultado(
+                      'Na⁺',
+                      '${sodioMmolKg.toStringAsFixed(2)} mEq/kg',
+                    ),
+                    _itemResultado(
+                      'K⁺',
+                      '${potasioMmolKg.toStringAsFixed(2)} mEq/kg',
+                    ),
+                    _itemResultado(
+                      'Ca⁺⁺',
+                      '${calcioMgKg.toStringAsFixed(2)} mg/kg',
+                    ),
+                    _itemResultado(
+                      'Gramos glucosa/kg',
+                      gramosGlucosaKg.toStringAsFixed(2),
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Cerrar'),
+                ),
               ],
             ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cerrar'),
-            ),
-          ],
-        ),
       );
-
     }
   }
-  
-    Widget _seccionTitulo(String titulo) {
+
+  Widget _seccionTitulo(String titulo) {
     return Padding(
       padding: const EdgeInsets.only(top: 12, bottom: 8),
       child: Text(
@@ -137,10 +170,7 @@ class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
           const SizedBox(width: 8),
           Text(
             valor,
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-            ),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
           ),
         ],
       ),
@@ -158,16 +188,17 @@ class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
           children: [
             const Text(
               'Verificación de Solución Existente',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.indigo),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.indigo,
+              ),
             ),
             const SizedBox(height: 16),
 
             DropdownButtonFormField<String>(
-              value: _tipoGlucosa,
-              style: const TextStyle(
-                color: Colors.black87,
-                fontSize: 16,
-              ),
+              initialValue: _tipoGlucosa,
+              style: const TextStyle(color: Colors.black87, fontSize: 16),
               icon: const Icon(Icons.arrow_drop_down, color: Colors.indigo),
               dropdownColor: Colors.white,
               decoration: InputDecoration(
@@ -180,7 +211,10 @@ class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
                 isDense: true,
                 filled: true,
                 fillColor: Colors.white,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 12,
+                ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
                   borderSide: BorderSide(color: Colors.indigo.shade100),
@@ -191,17 +225,26 @@ class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide(color: Colors.indigo.shade400, width: 1.5),
+                  borderSide: BorderSide(
+                    color: Colors.indigo.shade400,
+                    width: 1.5,
+                  ),
                 ),
               ),
               items: const [
                 DropdownMenuItem(
                   value: '10%',
-                  child: Text('SG 10%', style: TextStyle(fontSize: 15, color: Colors.black87)),
+                  child: Text(
+                    'SG 10%',
+                    style: TextStyle(fontSize: 15, color: Colors.black87),
+                  ),
                 ),
                 DropdownMenuItem(
                   value: '5%',
-                  child: Text('SG 5%', style: TextStyle(fontSize: 15, color: Colors.black87)),
+                  child: Text(
+                    'SG 5%',
+                    style: TextStyle(fontSize: 15, color: Colors.black87),
+                  ),
                 ),
               ],
               onChanged: (value) {
@@ -211,7 +254,7 @@ class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
 
             const SizedBox(height: 16),
             _buildNumberField(pesoController, 'Peso del paciente (kg)'),
-            
+
             _buildNumberField(volumenSolucionController, 'Volumen base (cc)'),
             _buildNumberField(sg50Controller, 'SG al 50% (cc)'),
             _buildNumberField(naclController, 'NaCl (cc)'),
@@ -241,23 +284,22 @@ class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
                   icon: const Icon(Icons.calculate_outlined),
                   label: const Text(
                     'Verificar solución',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
                   style: ElevatedButton.styleFrom(
                     foregroundColor: Colors.white,
                     backgroundColor: Colors.transparent,
                     shadowColor: Colors.transparent,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 14,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
                     ),
                   ),
                 ),
               ),
-
             ),
             const SizedBox(height: 24),
             if (resultado.isNotEmpty) _buildResultadoBox(resultado),
@@ -273,10 +315,7 @@ class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
       child: TextFormField(
         controller: controller,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        style: const TextStyle(
-          color: Colors.black87,
-          fontSize: 16,
-        ),
+        style: const TextStyle(color: Colors.black87, fontSize: 16),
         decoration: InputDecoration(
           labelText: label,
           labelStyle: const TextStyle(
@@ -285,7 +324,10 @@ class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
           ),
           filled: true,
           fillColor: Colors.white,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 16,
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: Colors.indigo.shade100),
@@ -323,7 +365,7 @@ class _VerificacionSolucionFormState extends State<VerificacionSolucionForm> {
       ),
     );
   }
-  
+
   Widget _buildResultadoBox(String texto) {
     return Container(
       width: double.infinity,

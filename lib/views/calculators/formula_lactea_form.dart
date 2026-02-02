@@ -38,7 +38,6 @@ class _FormulaLacteaFormState extends State<FormulaLacteaForm> {
 
   void calcular() {
     if (_formKey.currentState!.validate() && tipoLeche != null) {
-
       final peso = double.tryParse(pesoController.text) ?? 0;
       final ccKgDia = double.tryParse(volumenController.text) ?? 0;
 
@@ -54,40 +53,54 @@ class _FormulaLacteaFormState extends State<FormulaLacteaForm> {
       💧 Conversión VO a IV: ${voConvertidoIV.toStringAsFixed(1)} cc
       ''';
 
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text(
-          '🍼 Resultado de la fórmula láctea',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _seccionTitulo('📋 Detalles de la Fórmula'),
-              _itemResultado('Tipo de Leche', '$tipoLeche'),
-              _itemResultado('Volumen', '${ccKgDia.toStringAsFixed(1)} cc/kg/día'),
-              _itemResultado('Por toma (8 al día)', '${ccPorToma.toStringAsFixed(1)} cc'),
-              _itemResultado('Calorías por kg/día', '${calPorKgDia.toStringAsFixed(1)} kcal'),
-              _itemResultado('Conversión VO a IV', '${voConvertidoIV.toStringAsFixed(1)} cc'),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cerrar'),
-          ),
-        ],
-      ),
-    );
-
+      showDialog(
+        context: context,
+        builder:
+            (_) => AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              title: const Text(
+                '🍼 Resultado de la fórmula láctea',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              content: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _seccionTitulo('📋 Detalles de la Fórmula'),
+                    _itemResultado('Tipo de Leche', '$tipoLeche'),
+                    _itemResultado(
+                      'Volumen',
+                      '${ccKgDia.toStringAsFixed(1)} cc/kg/día',
+                    ),
+                    _itemResultado(
+                      'Por toma (8 al día)',
+                      '${ccPorToma.toStringAsFixed(1)} cc',
+                    ),
+                    _itemResultado(
+                      'Calorías por kg/día',
+                      '${calPorKgDia.toStringAsFixed(1)} kcal',
+                    ),
+                    _itemResultado(
+                      'Conversión VO a IV',
+                      '${voConvertidoIV.toStringAsFixed(1)} cc',
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Cerrar'),
+                ),
+              ],
+            ),
+      );
     }
   }
 
-    Widget _seccionTitulo(String titulo) {
+  Widget _seccionTitulo(String titulo) {
     return Padding(
       padding: const EdgeInsets.only(top: 12, bottom: 8),
       child: Text(
@@ -111,16 +124,12 @@ class _FormulaLacteaFormState extends State<FormulaLacteaForm> {
           const SizedBox(width: 8),
           Text(
             valor,
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-            ),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
           ),
         ],
       ),
     );
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -133,18 +142,19 @@ class _FormulaLacteaFormState extends State<FormulaLacteaForm> {
           children: [
             const Text(
               'Cálculo de Fórmula Láctea para Neonatos',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.indigo),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.indigo,
+              ),
             ),
             const SizedBox(height: 16),
 
             DropdownButtonFormField<String>(
-              value: tipoLeche,
+              initialValue: tipoLeche,
               dropdownColor: Colors.white,
               icon: const Icon(Icons.arrow_drop_down, color: Colors.indigo),
-              style: const TextStyle(
-                fontSize: 16,
-                color: Colors.black87,
-              ),
+              style: const TextStyle(fontSize: 16, color: Colors.black87),
               decoration: InputDecoration(
                 labelText: 'Tipo de leche',
                 labelStyle: const TextStyle(
@@ -155,7 +165,10 @@ class _FormulaLacteaFormState extends State<FormulaLacteaForm> {
                 isDense: true,
                 filled: true,
                 fillColor: Colors.white,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 12,
+                ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
                   borderSide: BorderSide(color: Colors.indigo.shade100),
@@ -166,7 +179,10 @@ class _FormulaLacteaFormState extends State<FormulaLacteaForm> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide(color: Colors.indigo.shade400, width: 1.5),
+                  borderSide: BorderSide(
+                    color: Colors.indigo.shade400,
+                    width: 1.5,
+                  ),
                 ),
                 errorBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
@@ -177,26 +193,41 @@ class _FormulaLacteaFormState extends State<FormulaLacteaForm> {
                   borderSide: const BorderSide(color: Colors.red, width: 1.5),
                 ),
               ),
-              items: caloriasPorCc.keys.map((tipo) {
-                return DropdownMenuItem(
-                  value: tipo,
-                  child: Text(
-                    tipo,
-                    style: const TextStyle(fontSize: 15, color: Colors.black87),
-                  ),
-                );
-              }).toList(),
+              items:
+                  caloriasPorCc.keys.map((tipo) {
+                    return DropdownMenuItem(
+                      value: tipo,
+                      child: Text(
+                        tipo,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    );
+                  }).toList(),
               onChanged: (value) => setState(() => tipoLeche = value),
-              validator: (value) =>
-                  value == null ? 'Seleccione un tipo de leche' : null,
+              validator:
+                  (value) =>
+                      value == null ? 'Seleccione un tipo de leche' : null,
             ),
             const SizedBox(height: 16),
-            _buildNumberField(pesoController, 'Peso del paciente (kg)', min: 0.5, max: 10),
-            _buildNumberField(volumenController, 'Cantidad de leche (cc/kg/día)', min: 10, max: 200),
+            _buildNumberField(
+              pesoController,
+              'Peso del paciente (kg)',
+              min: 0.5,
+              max: 10,
+            ),
+            _buildNumberField(
+              volumenController,
+              'Cantidad de leche (cc/kg/día)',
+              min: 10,
+              max: 200,
+            ),
             const SizedBox(height: 24),
             Center(
               child: Container(
-               // width: double.infinity,
+                // width: double.infinity,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Color(0xFF42A5F5), Color(0xFF1E88E5)],
@@ -217,16 +248,16 @@ class _FormulaLacteaFormState extends State<FormulaLacteaForm> {
                   icon: const Icon(Icons.calculate_outlined),
                   label: const Text(
                     'Calcular',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
                   style: ElevatedButton.styleFrom(
                     foregroundColor: Colors.white,
                     backgroundColor: Colors.transparent,
                     shadowColor: Colors.transparent,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 14,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
                     ),
@@ -242,23 +273,18 @@ class _FormulaLacteaFormState extends State<FormulaLacteaForm> {
     );
   }
 
-
   Widget _buildNumberField(
-    TextEditingController controller, 
-    String label,
-    {
-  required double min,
-  required double max,
-}) {
+    TextEditingController controller,
+    String label, {
+    required double min,
+    required double max,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TextFormField(
         controller: controller,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        style: const TextStyle(
-          color: Colors.black87,
-          fontSize: 16,
-        ),
+        style: const TextStyle(color: Colors.black87, fontSize: 16),
         decoration: InputDecoration(
           labelText: label,
           labelStyle: const TextStyle(
@@ -267,7 +293,10 @@ class _FormulaLacteaFormState extends State<FormulaLacteaForm> {
           ),
           filled: true,
           fillColor: Colors.white,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 16,
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: Colors.indigo.shade100),
@@ -298,9 +327,9 @@ class _FormulaLacteaFormState extends State<FormulaLacteaForm> {
             return 'Ingrese un número válido';
           }
 
-                  if (number < min || number > max) {
-          return 'Debe estar entre $min y $max';
-        }
+          if (number < min || number > max) {
+            return 'Debe estar entre $min y $max';
+          }
           return null;
         },
         inputFormatters: [

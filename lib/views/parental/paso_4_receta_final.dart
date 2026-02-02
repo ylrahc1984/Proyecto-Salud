@@ -45,7 +45,8 @@ class _ParenteralMainPageState extends State<ParenteralMainPage> {
         children: List.generate(totalPaginas, (index) {
           return CircleAvatar(
             radius: 14,
-            backgroundColor: index == _currentPage ? Colors.teal : Colors.grey[300],
+            backgroundColor:
+                index == _currentPage ? Colors.teal : Colors.grey[300],
             child: Text('${index + 1}', style: const TextStyle(fontSize: 12)),
           );
         }),
@@ -68,7 +69,9 @@ class _ParenteralMainPageState extends State<ParenteralMainPage> {
           ElevatedButton.icon(
             onPressed: _siguientePaso,
             icon: const Icon(Icons.arrow_forward),
-            label: Text(_currentPage == totalPaginas - 1 ? 'Finalizar' : 'Siguiente'),
+            label: Text(
+              _currentPage == totalPaginas - 1 ? 'Finalizar' : 'Siguiente',
+            ),
           ),
         ],
       ),
@@ -78,9 +81,7 @@ class _ParenteralMainPageState extends State<ParenteralMainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Cálculo Parenteral'),
-      ),
+      appBar: AppBar(title: const Text('Cálculo Parenteral')),
       body: Column(
         children: [
           _buildIndicadorPasos(),
@@ -93,10 +94,7 @@ class _ParenteralMainPageState extends State<ParenteralMainPage> {
                 Paso2Suplementos(),
                 Paso3Componentes(),
                 Paso4ResumenLiquidos(),
-                Paso5RecetaFinal(
-                  receta : receta
-
-                ),
+                Paso5RecetaFinal(receta: receta),
               ],
             ),
           ),
@@ -143,14 +141,10 @@ class Paso4ResumenLiquidos extends StatelessWidget {
   }
 }
 
- 
 class Paso5RecetaFinal extends StatelessWidget {
   final RecetaParenteralFinal receta;
 
-  const Paso5RecetaFinal({
-    super.key,
-    required this.receta,
-  });
+  const Paso5RecetaFinal({super.key, required this.receta});
 
   @override
   Widget build(BuildContext context) {
@@ -159,10 +153,7 @@ class Paso5RecetaFinal extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            Color(0xFFE3F2FD),
-            Color(0xFFFFFFFF),
-          ],
+          colors: [Color(0xFFE3F2FD), Color(0xFFFFFFFF)],
         ),
       ),
       child: SingleChildScrollView(
@@ -200,24 +191,44 @@ class Paso5RecetaFinal extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    _buildDetalleFila('Solución base (${receta.tipoSolucion})',
-                        '${receta.volumenSolucion.toStringAsFixed(1)} cc'),
-                    _buildDetalleFila('SG 50%', '${receta.sg50.toStringAsFixed(1)} cc'),
-                    _buildDetalleFila('Proteína extra', '${receta.proteinaExtra.toStringAsFixed(1)} g'),
-                    _buildDetalleFila('NaCl 4M', '${receta.nacl4M.toStringAsFixed(1)} cc'),
-                    _buildDetalleFila('KCl 2M', '${receta.kcl2M.toStringAsFixed(1)} cc'),
+                    _buildDetalleFila(
+                      'Solución base (${receta.tipoSolucion})',
+                      '${receta.volumenSolucion.toStringAsFixed(1)} cc',
+                    ),
+                    _buildDetalleFila(
+                      'SG 50%',
+                      '${receta.sg50.toStringAsFixed(1)} cc',
+                    ),
+                    _buildDetalleFila(
+                      'Proteína extra',
+                      '${receta.proteinaExtra.toStringAsFixed(1)} cc',
+                    ),
+                    _buildDetalleFila(
+                      'NaCl 4M',
+                      '${receta.nacl4M.toStringAsFixed(1)} cc',
+                    ),
+                    _buildDetalleFila(
+                      'KCl 2M',
+                      '${receta.kcl2M.toStringAsFixed(1)} cc',
+                    ),
                     const Divider(height: 32),
                     const Text(
                       'Intralipid 20%',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         color: Colors.black87,
-                        fontSize: 16
-                        ),
+                        fontSize: 16,
+                      ),
                     ),
                     const SizedBox(height: 8),
-                    _buildDetalleFila('Cantidad en gramos', '${receta.intralipidGramos.toStringAsFixed(1)} g'),
-                    _buildDetalleFila('Volumen equivalente', '${receta.intralipidCC.toStringAsFixed(1)} cc'),
+                    _buildDetalleFila(
+                      'Cantidad en gramos',
+                      '${receta.intralipidGramos.toStringAsFixed(1)} g',
+                    ),
+                    _buildDetalleFila(
+                      'Volumen equivalente',
+                      '${receta.intralipidCC.toStringAsFixed(1)} cc',
+                    ),
                     const Divider(height: 32),
                     const Text(
                       '',

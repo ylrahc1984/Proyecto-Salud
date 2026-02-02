@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class MedicamentosPage extends StatefulWidget {
-  
   final Function(double) onTotalChanged;
 
   const MedicamentosPage({super.key, required this.onTotalChanged});
@@ -39,64 +38,69 @@ class _MedicamentosPageState extends State<MedicamentosPage> {
     setState(() => medicamentos.remove(med));
   }
 
-void calcular() {
-  if (_formKey.currentState!.validate()) {
-    double totalCc = 0;
-    final List<Widget> detalleWidgets = [];
+  void calcular() {
+    if (_formKey.currentState!.validate()) {
+      double totalCc = 0;
+      final List<Widget> detalleWidgets = [];
 
-    for (var med in medicamentos) {
-      final nombre = med.nombre ?? '';
-      final mg = double.tryParse(med.mgController.text) ?? 0;
-      final frecuencia = double.tryParse(med.frecuenciaController.text) ?? 0;
-      final concentracion = concentraciones[nombre] ?? 1;
+      for (var med in medicamentos) {
+        final nombre = med.nombre ?? '';
+        final mg = double.tryParse(med.mgController.text) ?? 0;
+        final frecuencia = double.tryParse(med.frecuenciaController.text) ?? 0;
+        final concentracion = concentraciones[nombre] ?? 1;
 
-      final cc = (mg / concentracion) * (24 / frecuencia);
-      totalCc += cc;
+        final cc = (mg / concentracion) * (24 / frecuencia);
+        totalCc += cc;
 
-      detalleWidgets.add(
-        _itemResultado(
-          nombre,
-          '${mg.toStringAsFixed(1)} mg x ${frecuencia.toStringAsFixed(1)} → ${cc.toStringAsFixed(2)} cc',
-        ),
+        detalleWidgets.add(
+          _itemResultado(
+            nombre,
+            '${mg.toStringAsFixed(1)} mg x ${frecuencia.toStringAsFixed(1)} → ${cc.toStringAsFixed(2)} cc',
+          ),
+        );
+      }
+
+      // Notificar total calculado
+      widget.onTotalChanged(totalCc);
+
+      // Mostrar el diálogo refinado
+      showDialog(
+        context: context,
+        builder:
+            (_) => AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              title: const Text(
+                'Resultado del cálculo de medicamentos',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              content: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _seccionTitulo('📋 Detalle por Medicamento'),
+                    ...detalleWidgets,
+                    const Divider(height: 24),
+                    _seccionTitulo('🔹 Total'),
+                    _itemResultado(
+                      'Volumen total',
+                      '${totalCc.toStringAsFixed(2)} cc',
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Cerrar'),
+                ),
+              ],
+            ),
       );
     }
-
-    // Notificar total calculado
-    widget.onTotalChanged(totalCc);
-
-    // Mostrar el diálogo refinado
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text(
-          'Resultado del cálculo de medicamentos',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _seccionTitulo('📋 Detalle por Medicamento'),
-              ...detalleWidgets,
-              const Divider(height: 24),
-              _seccionTitulo('🔹 Total'),
-              _itemResultado('Volumen total', '${totalCc.toStringAsFixed(2)} cc'),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cerrar'),
-          ),
-        ],
-      ),
-    );
   }
-}
 
-  
   Widget _seccionTitulo(String titulo) {
     return Padding(
       padding: const EdgeInsets.only(top: 12, bottom: 6),
@@ -121,16 +125,12 @@ void calcular() {
           const SizedBox(width: 8),
           Text(
             valor,
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-            ),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
           ),
         ],
       ),
     );
   }
-
 
   @override
   void dispose() {
@@ -140,17 +140,13 @@ void calcular() {
     super.dispose();
   }
 
-
   Widget _buildNumberField(TextEditingController controller, String label) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TextFormField(
         controller: controller,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        style: const TextStyle(
-          color: Colors.black87,
-          fontSize: 16,
-        ),
+        style: const TextStyle(color: Colors.black87, fontSize: 16),
         decoration: InputDecoration(
           labelText: label,
           labelStyle: const TextStyle(
@@ -159,7 +155,10 @@ void calcular() {
           ),
           filled: true,
           fillColor: Colors.white,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 16,
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: Colors.indigo.shade100),
@@ -204,7 +203,7 @@ void calcular() {
           children: [
             Expanded(
               child: DropdownButtonFormField<String>(
-                value: med.nombre,
+                initialValue: med.nombre,
                 style: const TextStyle(fontSize: 16, color: Colors.black87),
                 dropdownColor: Colors.white,
                 icon: const Icon(Icons.arrow_drop_down, color: Colors.indigo),
@@ -218,7 +217,10 @@ void calcular() {
                   isDense: true,
                   filled: true,
                   fillColor: Colors.white,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide: BorderSide(color: Colors.indigo.shade100),
@@ -229,7 +231,10 @@ void calcular() {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide(color: Colors.indigo.shade400, width: 1.5),
+                    borderSide: BorderSide(
+                      color: Colors.indigo.shade400,
+                      width: 1.5,
+                    ),
                   ),
                   errorBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
@@ -240,21 +245,26 @@ void calcular() {
                     borderSide: const BorderSide(color: Colors.red, width: 1.5),
                   ),
                 ),
-                items: concentraciones.keys.map((nombre) {
-                  return DropdownMenuItem(
-                    value: nombre,
-                    child: Text(
-                      nombre,
-                      style: const TextStyle(fontSize: 16, color: Colors.black87),
-                    ),
-                  );
-                }).toList(),
+                items:
+                    concentraciones.keys.map((nombre) {
+                      return DropdownMenuItem(
+                        value: nombre,
+                        child: Text(
+                          nombre,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            color: Colors.black87,
+                          ),
+                        ),
+                      );
+                    }).toList(),
                 onChanged: (value) => setState(() => med.nombre = value ?? ''),
-                validator: (value) =>
-                    value == null || value.isEmpty ? 'Seleccione un medicamento' : null,
+                validator:
+                    (value) =>
+                        value == null || value.isEmpty
+                            ? 'Seleccione un medicamento'
+                            : null,
               ),
-
-
             ),
             IconButton(
               onPressed: () => eliminarMedicamento(med),
@@ -271,7 +281,10 @@ void calcular() {
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: _buildNumberField(med.frecuenciaController, 'Frecuencia diaria'),
+              child: _buildNumberField(
+                med.frecuenciaController,
+                'Frecuencia diaria',
+              ),
             ),
           ],
         ),
@@ -291,7 +304,11 @@ void calcular() {
           children: [
             const Text(
               'Registro de Medicamentos',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.indigo),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.indigo,
+              ),
             ),
             const SizedBox(height: 16),
             for (var med in medicamentos) _buildMedicamentoRow(med),
@@ -303,7 +320,7 @@ void calcular() {
             const SizedBox(height: 24),
             Center(
               child: Container(
-               // width: double.infinity,
+                // width: double.infinity,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Color(0xFF26C6DA), Color(0xFF00ACC1)],
@@ -330,13 +347,16 @@ void calcular() {
                     backgroundColor: Colors.transparent,
                     foregroundColor: Colors.white,
                     shadowColor: Colors.transparent,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 14,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
                     ),
                   ),
                 ),
-              )
+              ),
             ),
             const SizedBox(height: 24),
             if (resultado.isNotEmpty)
